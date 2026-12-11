@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.env
+.claude/
+.venv/
+*.db
+.coverage
+htmlcov/
+
+_bmad-output/
+docs-input/
