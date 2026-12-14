@@ -1,0 +1,163 @@
+# AI-DLC Audit Log
+
+## Workflow Start - Initial User Request
+**Timestamp**: 2026-12-11T10:11:40Z
+**User Input**: "Follow the AI-DLC workflow in .aidlc/aidlc-rules/aws-aidlc-rules/core-workflow.md (detail rules are in .aidlc/aidlc-rules/aws-aidlc-rule-details/). Never edit those rules.
+
+Using AI-DLC, start the Acme Logistics "Fleet and HR letters" project from the brief in docs-input/hr-question-paper-project-3.md.
+
+Constraints:
+- Python 3.13, FastAPI, SQLite. No Docker, no frontend. REST API plus a versioned mobile API under /mobile/v1.
+- I have 4 hours in total, so keep the scope small.
+- Put all documents in aidlc-docs/ (not _bmad-output). Keep aidlc-docs/aidlc-state.md and aidlc-docs/audit.md current.
+- BMAD agents (installed in _bmad/) write the business documents: requirements, BRD, PRD, SRS, personas, epics, user stories with Given/When/Then, QA checkpoints. Each carries the line "BMAD agent: [name]". Save each as .md and as an Excel file in aidlc-docs/.
+- Do not run git commit or git push. I commit myself.
+- Ask me every question in an [Answer]: line and wait for my answers."
+**AI Response**: "Displayed AI-DLC welcome message. Loaded common rules (process-overview, session-continuity, content-validation, question-format-guide) and extension opt-in files (security-baseline, resiliency-baseline, property-based-testing). Read the brief docs-input/hr-question-paper-project-3.md."
+**Context**: Workflow start
+
+---
+
+## Workspace Detection
+**Timestamp**: 2026-12-11T10:11:40Z
+**User Input**: "(none - automatic stage)"
+**AI Response**: "No aidlc-docs/aidlc-state.md found, so this is a new AI-DLC project. Scanned the workspace: no application source or build files (only .aidlc/ rules, _bmad/ install, .claude/commands, empty _bmad-output/ and docs/, and docs-input/ brief). Python 3.13.17 available. Classified as Greenfield; Reverse Engineering not needed. Created aidlc-docs/aidlc-state.md. Next: Requirements Analysis."
+**Context**: INCEPTION - Workspace Detection complete; proceeding automatically to Requirements Analysis
+
+---
+
+## Requirements Analysis - Clarifying Questions
+**Timestamp**: 2026-12-11T10:11:40Z
+**User Input**: "(none yet)"
+**AI Response**: "Intent analysis: New Project, request clarity Clear-but-incomplete (brief leaves several decisions open in 'You decide', detailed spec link in the brief points to a local file on another machine and is not accessible), scope System-wide (single service), complexity Moderate. Depth: Standard. Created aidlc-docs/inception/requirements/requirement-verification-questions.md with 20 questions (17 project questions plus the 3 extension opt-in questions). Waiting for user answers."
+**Context**: INCEPTION - Requirements Analysis, Step 6 gate (awaiting answers)
+
+---
+
+## Requirements Analysis - User Answers Received
+**Timestamp**: 2026-12-11T13:30:20Z
+**User Input**: "Done"
+**AI Response**: "Read answers from requirement-verification-questions.md: Q1 A, Q2 B, Q3 A, Q4 A, Q5 A, Q6 A, Q7 A, Q8 A, Q9 'D) Two facts only: days until licence expiry, and number of blocked trip-start attempts in the last N days. No late-trips fact.', Q10 A, Q11 A, Q12 A, Q13 A, Q14 A, Q15 A, Q16 A, Q17 A, Q18 'B.', Q19 'B.', Q20 'C.'. Contradiction/ambiguity check: none found (JWT login with seeded single-company users is consistent; the two-fact rule set fits the JSON rule format; expiry-day semantics consistent with days-to-expiry fact). No clarification file needed. Extensions: Security Baseline = No, Resiliency Baseline = No, Property-Based Testing = No; full rule files not loaded. Proceeding to Step 7: BMAD agents write requirements.md (Mary), brd.md (Mary), prd.md (John), srs.md (Winston) in aidlc-docs/inception/requirements/, each also exported to .xlsx. BMAD agents are interactive menu-driven personas configured to write to _bmad-output; per user constraint, documents are written in each agent's role following BMAD template structure and saved to aidlc-docs/ instead."
+**Context**: INCEPTION - Requirements Analysis, Step 6 gate passed; Step 5.1 extension configuration recorded
+
+---
+
+## Requirements Analysis - Documents Generated, Approval Prompt
+**Timestamp**: 2026-12-11T13:34:29Z
+**User Input**: "(none - awaiting approval)"
+**AI Response**: "Generated in aidlc-docs/inception/requirements/: requirements.md (BMAD agent: Mary), brd.md (BMAD agent: Mary), prd.md (BMAD agent: John), srs.md (BMAD agent: Winston), each exported to .xlsx with tools/md_to_xlsx.py. SRS section 3 records the brief's 'You decide' items with reasons (D-01 expiry day counts as expired; D-02 JSON rules; D-03 one active rule per template; D-04 per-rule cool-down default 30 days, same letter = company + driver + template) plus D-05 to D-07. ASCII diagram in SRS validated (equal widths, ASCII only) after one correction. Created .venv (Python 3.13) with openpyxl. Presented Requirements Analysis completion message with options Request Changes / Approve & Continue to User Stories."
+**Context**: INCEPTION - Requirements Analysis, Step 9 approval gate
+
+---
+
+## Requirements Analysis - User Question
+**Timestamp**: 2026-12-11T13:41:05Z
+**User Input**: "why a xls file is getting created as well?"
+**AI Response**: "Explained that the .xlsx copies come from the user's initial constraint 'Save each as .md and as an Excel file in aidlc-docs/', produced by tools/md_to_xlsx.py (one sheet per markdown table plus a Document sheet). Offered to stop producing them if not wanted. Approval gate still open."
+**Context**: INCEPTION - Requirements Analysis, Step 9 approval gate (no approval given)
+
+---
+
+## Requirements Analysis - Change Request: Markdown Only
+**Timestamp**: 2026-12-11T13:42:27Z
+**User Input**: "keep the markdown only, remove the xls files and do not create xls anymore, create markdowns only."
+**AI Response**: "Deleted aidlc-docs/inception/requirements/requirements.xlsx, brd.xlsx, prd.xlsx, srs.xlsx and the now-unused export tool tools/md_to_xlsx.py (and the empty tools/ folder). Updated aidlc-state.md: business documents are Markdown only from now on. Markdown documents unchanged. Approval gate still open."
+**Context**: INCEPTION - Requirements Analysis, Step 9 approval gate (constraint change; no approval given)
+
+---
+
+## Requirements Analysis - Approval
+**Timestamp**: 2026-12-11T13:52:21Z
+**User Input**: "Approve & Continue"
+**AI Response**: "Requirements approved. Marked Requirements Analysis complete in aidlc-state.md. Proceeding to User Stories (Part 1 - Planning): loaded inception/user-stories.md, writing user-stories-assessment.md and story-generation-plan.md with embedded [Answer]: questions."
+**Context**: INCEPTION - Requirements Analysis complete; User Stories started
+
+---
+
+## User Stories - Planning Questions Issued
+**Timestamp**: 2026-12-11T13:53:00Z
+**User Input**: "(none yet)"
+**AI Response**: "Assessment: execute User Stories (multi-persona system, customer-facing mobile API, complex rules; user explicitly requested personas, epics and Given/When/Then stories). Created aidlc-docs/inception/plans/user-stories-assessment.md and aidlc-docs/inception/plans/story-generation-plan.md (BMAD authorship: Sally personas, John epics, Bob stories; 9-step checklist; 6 questions on organisation, personas, granularity, format, scenario depth, cross-cutting isolation). Waiting for answers."
+**Context**: INCEPTION - User Stories, Part 1 Planning (Step 7-8, awaiting answers)
+
+---
+
+## User Stories - User Question
+**Timestamp**: 2026-12-11T13:54:46Z
+**User Input**: "Are you done creating BRD, PRD, SRS?"
+**AI Response**: "Confirmed BRD (Mary), PRD (John) and SRS (Winston) are complete as Markdown in aidlc-docs/inception/requirements/ and were approved with the requirements at 2026-12-11T13:52:21Z. Noted that the SRS may be revised if later design stages change a decision. Story-planning answers still pending."
+**Context**: INCEPTION - User Stories, Part 1 Planning (awaiting answers)
+
+---
+
+## User Stories - Change Request: Excel Copies Restored
+**Timestamp**: 2026-12-14T13:17:01Z
+**User Input**: "Create the Excel (.xlsx) copy of every business document in aidlc-docs/, same names, beside the .md files."
+**AI Response**: "This reverses the 2026-12-11 'Markdown only' instruction; followed the latest instruction. Recreated tools/md_to_xlsx.py and generated aidlc-docs/inception/requirements/requirements.xlsx, brd.xlsx, prd.xlsx, srs.xlsx (one sheet per markdown table plus a 'Document' sheet; table counts and 'BMAD agent' lines verified against the .md). AI-DLC working files (aidlc-state.md, audit.md, plans, question files) are not business documents and got no Excel copy. Updated aidlc-state.md constraint and document table. Asked the user (in an [Answer]: line) whether future business documents should also get Excel copies. Story-planning answers still pending."
+**Context**: INCEPTION - User Stories, Part 1 Planning (constraint change; awaiting answers)
+
+---
+
+## Requirements Change - HR Module Common Instructions
+**Timestamp**: 2026-12-14T13:22:35Z
+**User Input**: "do what is said in the hr-module-common-instructions.md"
+**AI Response**: "Located the file at C:\Users\BS01449\Downloads\hr-module-common-instructions.md (not in the repo) and read it. It answers the open Excel question (all business documents including personas, epics, stories and QA checkpoints get Excel copies) and adds requirements affecting approved stages. Per common/workflow-changes.md, chose to modify existing artifacts rather than restart: Requirements Analysis reopened for amendment; Application Design marked required (Mermaid architecture + ERD). Created aidlc-docs/inception/requirements/requirement-change-questions.md listing 19 non-decision changes (C-01 to C-19) and 5 questions: working days scope, Excel location (instructions' example aidlc-docs/brd.xlsx vs user's 'beside the .md'), missing starter files (aidlc-docs placeholders, SUBMISSION.md, Makefile.example), migration tool, meaning of a manager's team. Updated aidlc-state.md. No documents amended yet; waiting for answers."
+**Context**: INCEPTION - Requirements Analysis reopened (mid-workflow change); User Stories planning paused
+
+---
+
+## User Stories - Planning Answers Received
+**Timestamp**: 2026-12-14T13:24:13Z
+**User Input**: "I've updated the story-generation.plan.md"
+**AI Response**: "Read answers from story-generation-plan.md: Q1 A, Q2 A, Q3 'D) Coarse: 6 to 8 stories in total, one per main capability (at least 5 are required by the assignment). Keep it small enough to build and test in the time left.', Q4 A, Q5 A, Q6 A. Answer analysis (Step 9): conflict between Q3 (6-8 coarse stories) and Q5 ('every edge case', 'typically 3 to 5 scenarios'): coarse stories carry more edge cases than 5 scenarios. Created aidlc-docs/inception/plans/story-generation-clarification-questions.md with 1 question. Added a draft 8-story outline (5 epics) to story-generation-plan.md for review. Story generation also waits on requirement-change-questions.md (working days, manager's team), still unanswered."
+**Context**: INCEPTION - User Stories, Part 1 Planning (Step 10 clarification)
+
+---
+
+## Audit Log Edit - Angle Brackets Masked
+**Timestamp**: 2026-12-14T13:30:38Z
+**User Input**: "Mask the angle-bracket text in audit.md by replacing [ and ] with [ and ]. Record that change in audit.md."
+**AI Response**: "At the user's request, replaced the angle brackets with square brackets in audit.md. Only one occurrence existed: line 13, inside the logged initial user request, where the quoted text 'BMAD agent: [name]' had angle brackets around 'name'. No other text in audit.md was changed. This is a deliberate exception to the rule that raw user input is logged unaltered, made so that no angle-bracket template text remains in aidlc-docs/ (HR module common instructions). The user's input in this entry is also logged with the angle brackets written as square brackets for the same reason."
+**Context**: INCEPTION - housekeeping during Requirements change / User Stories planning (awaiting answers)
+
+---
+
+## Requirements Change and Story Planning - Answers Received, Documents Amended
+**Timestamp**: 2026-12-14T13:39:52Z
+**User Input**: "Done"
+**AI Response**: "Read requirement-change-questions.md: Q1 B, Q2 A, Q3 'B) There is no starter. Use the AI-DLC standard paths and create SUBMISSION.md and a Makefile (with install and test targets) from the sample in the instructions.', Q4 A, Q5 A. Read story-generation-clarification-questions.md: Clarification Question 1 B (cap 5 scenarios per story; remaining edge cases go to QA checkpoints). No contradictions; noted that the default cool-down of 30 is now in working days (about six weeks). Amended requirements.md (section 4a, FR-03, FR-16, FR-21, FR-23, FR-30, new FR-31 to FR-33, NFR-09 to NFR-15, section 7a deliverables), srs.md (v0.2: working day definition, SQLite reason, Alembic, ruff, D-04 working days, new D-08 working days and D-09 team, SRS-RUL-03, new 4.7 lists/search/logging, 422 field details, 500 INTERNAL_ERROR, .env.example), brd.md (BR-04, new BR-09, BR-10, constraints), prd.md (F-15 to F-17, NFR summary). Moved Excel copies to the top of aidlc-docs/ (requirements.xlsx, brd.xlsx, prd.xlsx, srs.xlsx), deleted the copies beside the .md files, added --out-dir to tools/md_to_xlsx.py. Finalised story-generation-plan.md: decisions table, separate epics.md (John) and qa-checkpoints.md (Quinn), 11-step checklist, 8-story outline. Presented combined approval gate: amended requirements and story plan."
+**Context**: INCEPTION - Requirements Analysis (re-approval) and User Stories Part 1 (plan approval, Step 12-13)
+
+---
+
+## User Stories - User Question
+**Timestamp**: 2026-12-14T13:43:48Z
+**User Input**: "where you've stored/written the user-stories?"
+**AI Response**: "Explained that the user stories are not written yet: User Stories Part 2 (generation) waits for approval of the story plan. Only the plan with the draft 8-story outline exists (aidlc-docs/inception/plans/story-generation-plan.md). On approval, stories will be written to aidlc-docs/inception/user-stories/stories.md (with personas.md, epics.md, qa-checkpoints.md) and Excel copies at aidlc-docs/stories.xlsx etc. Approval gate still open."
+**Context**: INCEPTION - Requirements re-approval and story plan approval gate (no approval given)
+
+---
+
+## Requirements Re-approval and Story Plan Approval
+**Timestamp**: 2026-12-14T13:45:19Z
+**User Input**: "Approve & Continue"
+**AI Response**: "Amended requirements (requirements, BRD, PRD, SRS) approved; story generation plan approved. Marked Requirements Analysis complete in aidlc-state.md. Starting User Stories Part 2 (Generation): personas.md (Sally), epics.md (John), stories.md (Bob), qa-checkpoints.md (Quinn) in aidlc-docs/inception/user-stories/, Excel copies at the top of aidlc-docs/."
+**Context**: INCEPTION - Requirements Analysis complete; User Stories Part 1 approved; Part 2 started
+
+---
+
+## User Stories - Generation Complete, Approval Prompt
+**Timestamp**: 2026-12-14T13:48:26Z
+**User Input**: "(none - awaiting approval)"
+**AI Response**: "Executed all 11 steps of story-generation-plan.md (all ticked). Created in aidlc-docs/inception/user-stories/: personas.md (BMAD agent: Sally; P-01 fleet manager, P-02 HR officer, P-03 driver; neutral pronouns), epics.md (BMAD agent: John; E1-E5), stories.md (BMAD agent: Bob; US-01 to US-08, 5 Given/When/Then scenarios each with named tests, Definition of Done DoD-01 to DoD-10, persona map, FR-01 to FR-33 coverage, INVEST check), qa-checkpoints.md (BMAD agent: Quinn; gates G-01 to G-06, QA-01 to QA-95: 40 scenario, 39 edge-case, 12 unit business-rule, 4 non-functional checkpoints). Verified: every scenario test appears in QA checkpoints, 95 unique test names, example dates checked against the calendar (2026-12-20 Sunday; 2-working-day window starts 2026-12-17; 30 working days after 2026-12-14 is 2027-01-25), no angle-bracket template text. Excel copies written to aidlc-docs/personas.xlsx, epics.xlsx, stories.xlsx, qa-checkpoints.xlsx. Presented User Stories completion message."
+**Context**: INCEPTION - User Stories, Step 19-20 approval gate
+
+---
+
+## User Stories - Change Request and Approval
+**Timestamp**: 2026-12-14T13:58:29Z
+**User Input**: "Make these edits: (1) add an SRS requirement that every endpoint has an OpenAPI example; (2) change the BRD's 4-hour budget wording to "limited time budget"; (3) reword the reason in SRS D-04 as one clean sentence, with no mention of earlier edits; (4) add three QA checkpoints (OpenAPI examples exist, mobile routes under /mobile/v1, timestamps stored in UTC). Update the Excel copies too. Then continue to Application Design: a Mermaid architecture diagram and a Mermaid ERD in aidlc-docs/inception/application-design/."
+**AI Response**: "(1) Added SRS section 4.8 with SRS-DOC-01 (request example per body, success and error response examples, in /docs and docs/api/openapi.json). (2) BRD constraint now 'Delivery inside a limited time budget; scope kept small.' and risk R-02 'Overrun of the limited time budget'. (3) Rewrote the D-04 reason as one sentence with no reference to earlier edits. (4) Added QA-96 (test_every_endpoint_has_openapi_examples), QA-97 (test_driver_routes_are_under_mobile_v1), QA-98 (test_timestamps_stored_in_utc_and_returned_in_dhaka_time). Regenerated aidlc-docs/brd.xlsx, srs.xlsx, qa-checkpoints.xlsx. Treated 'continue' as approval of the user stories with these edits; marked User Stories complete. Workflow Planning is mandatory (ALWAYS) and precedes Application Design, so ran it: created aidlc-docs/inception/plans/execution-plan.md (Mermaid validated: node ids, edges, styles; text alternative included). Proposed: EXECUTE Application Design, Code Generation, Build and Test; SKIP Units Generation, Functional Design, NFR Requirements, NFR Design, Infrastructure Design (rationale in plan). Corrected an endpoint count in the plan (31 operations). Presented Workflow Planning approval prompt; Application Design starts on approval."
+**Context**: INCEPTION - User Stories complete; Workflow Planning approval gate
+
+---
