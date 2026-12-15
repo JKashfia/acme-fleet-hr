@@ -307,3 +307,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, Step 9 of 16
 
 ---
+
+## Code Generation - Step 10 Complete
+**Timestamp**: 2026-12-15T11:23:07Z
+**User Input**: "next"
+**AI Response**: "Checked the user's Step 9 commit 03c2e7b (11 files, clean tree). Step 10 done: app/hr/template_engine.py (validate_template lists empty texts, unknown placeholders and unbalanced braces per field; render replaces allowed placeholders in one pass so values are never re-scanned or run; letter_values with Bangla digits for dates and numbers in Bangla letters), app/hr/schemas.py (template bodies with OpenAPI examples; key of lowercase letters, digits and hyphens), app/hr/repository.py, app/hr/templates_service.py (company-scoped create, update, view, list; 422 TEMPLATE_INVALID with details.problems; 409 DUPLICATE naming key), app/hr/router.py for /api/v1/hr/templates (HR officer only), included in app/main.py. Tests: tests/unit/test_template_engine.py QA-84 to QA-86; tests/api/test_hr_templates.py QA-26 to QA-28, QA-66 and QA-60 (moved here from Step 6). pytest: 63 passed, coverage 93%; ruff passes. Extra checks with a temporary test (deleted): duplicate key on create and on update gives 409, an invalid placeholder on update gives 422, a valid update saves, a bad key gives 422 naming key, another company's template gives 404, the list sorts. Paused for the user's commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 10 of 16
+
+---

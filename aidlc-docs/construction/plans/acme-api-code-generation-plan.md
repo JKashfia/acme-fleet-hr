@@ -83,8 +83,8 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] API tests: QA-11 to QA-20, QA-49 to QA-56, QA-97, QA-98
 
 ### Step 10 - HR templates (US-06)
-- [ ] app/hr template_engine (validate, render, letter_values with Bangla digits), templates service, template routes
-- [ ] Unit tests QA-84 to QA-86; API tests QA-26 to QA-28, QA-60, QA-66
+- [x] app/hr template_engine (validate, render, letter_values with Bangla digits), templates service, template routes
+- [x] Unit tests QA-84 to QA-86; API tests QA-26 to QA-28, QA-60, QA-66
 
 ### Step 11 - HR rules, dry run and run (US-06, US-07)
 - [ ] app/hr rule schemas (validation per fact), evaluator (fact_value, matches, decide), rules service (CRUD with clash check, dry_run, run_all in one write transaction), rule routes
