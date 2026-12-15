@@ -78,9 +78,9 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] API tests: QA-06 to QA-10, QA-46 to QA-48
 
 ### Step 9 - Idempotency and Mobile (US-03, US-04)
-- [ ] app/idempotency: model, repository, service (request_hash, run_idempotent in one transaction)
-- [ ] app/mobile: schemas, home service, router for /mobile/v1 (login, me, start, complete; Idempotent-Replayed header; messages in the driver's language)
-- [ ] API tests: QA-11 to QA-20, QA-49 to QA-56, QA-97, QA-98
+- [x] app/idempotency: model, repository, service (request_hash, run_idempotent in one transaction)
+- [x] app/mobile: schemas, home service, router for /mobile/v1 (login, me, start, complete; Idempotent-Replayed header; messages in the driver's language)
+- [x] API tests: QA-11 to QA-20, QA-49 to QA-56, QA-97, QA-98
 
 ### Step 10 - HR templates (US-06)
 - [ ] app/hr template_engine (validate, render, letter_values with Bangla digits), templates service, template routes

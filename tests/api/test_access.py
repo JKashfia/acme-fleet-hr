@@ -1,5 +1,6 @@
 """US-05: every route checks the token, the role and the company."""
 
+import re
 from datetime import timedelta
 
 from tests.conftest import NOW, auth
@@ -55,3 +56,35 @@ def test_expired_token_returns_401(client, tenant):
     for result in (response, missing, garbled):
         assert result.status_code == 401
         assert result.json()["code"] == "AUTH_REQUIRED"
+
+
+
+def _call_every_route(client, app, headers, select_path):
+    """Call every documented route whose path matches, with ids filled in.
+
+    The routes come from the OpenAPI document, which lists every route of the app.
+    """
+    results = []
+    for path, operations in app.openapi()["paths"].items():
+        if not select_path(path) or path.endswith("/auth/login"):
+            continue
+        url = re.sub(r"\{[^}]+\}", "1", path)
+        for method in operations:
+            response = client.request(method.upper(), url, headers=headers, json={})
+            results.append((f"{method.upper()} {path}", response.status_code))
+    return results
+
+
+def test_driver_routes_are_under_mobile_v1(client, app, tenant):
+    """QA-97: driver routes start with /mobile/v1; no /mobile/v1 route accepts a staff token."""
+    paths = list(app.openapi()["paths"])
+
+    driver_on_staff = _call_every_route(
+        client, app, auth(tenant.driver_user), lambda path: not path.startswith("/mobile/v1/"))
+    staff_on_mobile = _call_every_route(
+        client, app, auth(tenant.manager), lambda path: path.startswith("/mobile/v1/"))
+
+    assert all(path.startswith(("/api/v1/", "/mobile/v1/")) for path in paths), paths
+    assert len(driver_on_staff) >= 10 and len(staff_on_mobile) == 3
+    assert all(status == 403 for _, status in driver_on_staff), driver_on_staff
+    assert all(status == 403 for _, status in staff_on_mobile), staff_on_mobile

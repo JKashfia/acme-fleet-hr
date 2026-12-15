@@ -299,3 +299,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, Step 8 of 16
 
 ---
+
+## Code Generation - Step 9 Complete
+**Timestamp**: 2026-12-15T11:14:17Z
+**User Input**: "next"
+**AI Response**: "Checked the user's Step 8 commit 7e82f33 (9 files, clean tree). Step 9 done: app/idempotency repository and service (run_idempotent: 400 IDEMPOTENCY_KEY_REQUIRED without a key; replay of the stored status and body when the same user sends the same key and request; 409 IDEMPOTENCY_KEY_REUSED for a different request; otherwise runs the action and stores its answer, success or error, in the same commit as the action's changes, including a blocked-start event; a race on the same key replays the winner's answer); app/mobile schemas, service (home: profile, licence status, assigned and started trips with each truck's registration and insurance status, server_date_dhaka) and router for /mobile/v1 (auth/login, me, trips/{id}/start, trips/{id}/complete; Idempotent-Replayed: true on replays; Idempotency-Key 1 to 100 characters; errors in the driver's language), included in app/main.py. Tests: tests/api/test_mobile_home.py QA-11 to QA-15, QA-49 and test_driver_login_returns_driver_id_and_language (SRS-AUTH-02); tests/api/test_mobile_trips.py QA-16 to QA-20, QA-50 to QA-56, QA-98; tests/api/test_access.py QA-97. Fixed during the step: the Idempotency-Key header was required by FastAPI (422) until given a default, so a missing key now answers 400 as specified; QA-97 reads the route list from the OpenAPI document because this FastAPI version keeps included routers nested in app.routes. pytest: 55 passed, coverage 94%; ruff passes. Paused for the user's commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 9 of 16
+
+---
