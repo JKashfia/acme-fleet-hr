@@ -63,7 +63,7 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] alembic.ini, alembic/env.py (URL from settings), alembic/versions/0001_initial.py creating every table, unique constraint and index in the ERD
 
 ### Step 5 - Test fixtures (tests/conftest.py)
-- [ ] Fresh SQLite database per test created with the Alembic migration, a FixedClock at 2026-12-14 (Dhaka), a fake mail sender, factories for companies, users, trucks, drivers and trips, and token helpers per role
+- [x] Fresh SQLite database per test created with the Alembic migration, a FixedClock at 2026-12-14 (Dhaka), a fake mail sender, factories for companies, users, trucks, drivers and trips, and token helpers per role
 
 ### Step 6 - Auth (US-05)
 - [ ] app/auth: models, schemas, repository, service, dependencies (get_current_user, require_role), router for POST /api/v1/auth/login

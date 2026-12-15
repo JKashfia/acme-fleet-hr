@@ -1,0 +1,25 @@
+"""Application factory: routers, error handlers and request logging."""
+
+from fastapi import FastAPI
+
+from app.core.errors import install_error_handlers
+from app.core.logging import configure_logging, install_request_logging
+
+
+def create_app() -> FastAPI:
+    configure_logging()
+    app = FastAPI(
+        title="Acme Fleet and HR Letters API",
+        version="1.0.0",
+        description=(
+            "Back-office REST API under /api/v1 for fleet managers and HR officers, "
+            "and a versioned mobile API under /mobile/v1 for drivers. Times are stored "
+            "in UTC and returned in Dhaka time (+06:00)."
+        ),
+    )
+    install_error_handlers(app)
+    install_request_logging(app)
+    return app
+
+
+app = create_app()
