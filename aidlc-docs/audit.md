@@ -283,3 +283,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, Step 6 of 16
 
 ---
+
+## Code Generation - Step 7 Complete
+**Timestamp**: 2026-12-15T10:43:59Z
+**User Input**: "next"
+**AI Response**: "Checked the user's Step 6 commit 5801446 (12 files, clean tree). Step 7 done: app/fleet schemas (OpenAPI examples; company_id in a body ignored; PATCH may omit a field but not set it to null), repository (company_id on every function; sort allow-lists; q search with icontains and escaped % and _, Bangla matched as stored), documents.check_documents (D-01 failures with document, expiry_date and code, used by trips in Step 8), service (409 DUPLICATE naming the field, also when a unique clash slips past the check; 404 outside the company), router for /api/v1/trucks and /api/v1/drivers (trucks fleet manager only; drivers read by staff, written by fleet manager), included in app/main.py. app/core/pagination.py: PageDep in the Annotated style. Tests: tests/api/test_fleet.py QA-01 to QA-05, QA-41 to QA-45, QA-59, QA-61; tests/api/test_access.py QA-23, QA-24, QA-25 and QA-57 (the last two moved here from Step 6). pytest: 26 passed, coverage 90%; ruff passes. Extra checks with a temporary test (deleted): PATCH null gives 422 naming the field, PATCH to another truck's plate gives 409, a valid PATCH saves, and % and _ in q are matched literally. Paused for the user's commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 7 of 16
+
+---

@@ -1,9 +1,9 @@
 """Paged, sorted lists (SRS-LST-01): page, page_size, sort -> {items, page, page_size, total}."""
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Annotated, Any
 
-from fastapi import Query
+from fastapi import Depends, Query
 from pydantic import BaseModel
 from sqlalchemy import Select, func, select
 from sqlalchemy.orm import Session
@@ -22,12 +22,19 @@ class PageParams:
 
 
 def page_params(
-    page: int = Query(1, ge=1, description="Page number, from 1"),
-    page_size: int = Query(20, ge=1, le=MAX_PAGE_SIZE, description="Items per page, 1 to 100"),
-    sort: str | None = Query(None, description="Field to sort by; prefix with - for descending"),
+    page: Annotated[int, Query(ge=1, description="Page number, from 1")] = 1,
+    page_size: Annotated[
+        int, Query(ge=1, le=MAX_PAGE_SIZE, description="Items per page, 1 to 100")
+    ] = 20,
+    sort: Annotated[
+        str | None, Query(description="Field to sort by; prefix with - for descending")
+    ] = None,
 ) -> PageParams:
     """FastAPI dependency reading the list parameters."""
     return PageParams(page=page, page_size=page_size, sort=sort)
+
+
+PageDep = Annotated[PageParams, Depends(page_params)]
 
 
 class Page[T](BaseModel):

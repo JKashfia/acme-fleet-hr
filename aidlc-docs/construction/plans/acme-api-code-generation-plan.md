@@ -70,8 +70,8 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] API tests: QA-21, QA-22, QA-58 (QA-25 and QA-57 moved to Step 7 and QA-60 to Step 10: they need a protected staff or HR route, which only exists from those steps)
 
 ### Step 7 - Fleet (US-01)
-- [ ] app/fleet: schemas with OpenAPI examples, repository (company_id on every function), service, documents.check_documents, router for trucks and drivers (paging, sorting, q search)
-- [ ] API tests: QA-01 to QA-05, QA-23, QA-24, QA-25, QA-41 to QA-45, QA-57, QA-59, QA-61
+- [x] app/fleet: schemas with OpenAPI examples, repository (company_id on every function), service, documents.check_documents, router for trucks and drivers (paging, sorting, q search)
+- [x] API tests: QA-01 to QA-05, QA-23, QA-24, QA-25, QA-41 to QA-45, QA-57, QA-59, QA-61
 
 ### Step 8 - Trips (US-02)
 - [ ] app/trips: schemas, repository (including blocked-start events), service (assign, cancel, list, start, complete), router for /api/v1/trips

@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from app.auth.router import router as auth_router
 from app.core.errors import install_error_handlers
 from app.core.logging import configure_logging, install_request_logging
+from app.fleet.router import router as fleet_router
 
 
 def create_app() -> FastAPI:
@@ -21,6 +22,7 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
     install_request_logging(app)
     app.include_router(auth_router)
+    app.include_router(fleet_router)
     return app
 
 
