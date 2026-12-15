@@ -103,7 +103,7 @@ C) Other (please describe after [Answer]: tag below)
 ## Question 8
 "Errors a phone can show as they are." What should an error body look like?
 
-A) `{"code": "LICENCE_EXPIRED", "message": "<text in the driver's language>", "details": {...}}`; mobile API messages use the driver's language (English or Bangla); the back-office API uses English **(recommended)**
+A) `{"code": "LICENCE_EXPIRED", "message": "[text in the driver's language]", "details": {...}}`; mobile API messages use the driver's language (English or Bangla); the back-office API uses English **(recommended)**
 
 B) Same shape but English only everywhere
 

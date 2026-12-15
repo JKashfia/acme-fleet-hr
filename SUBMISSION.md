@@ -39,6 +39,6 @@ Back-end stacks must commit an OpenAPI document. This project commits docs/api/o
 
 - [ ] The repo is public and the last commit is before the deadline.
 - [x] _bmad/ is committed and every business document names its BMAD agent.
-- [ ] No template placeholder line is left in aidlc-docs/ or README.md.
+- [x] No template placeholder line is left in aidlc-docs/ or README.md.
 - [x] README.md explains setup, usage and tests.
 - [x] Tests pass locally; no .env or secret is committed.
