@@ -87,8 +87,8 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] Unit tests QA-84 to QA-86; API tests QA-26 to QA-28, QA-60, QA-66
 
 ### Step 11 - HR rules, dry run and run (US-06, US-07)
-- [ ] app/hr rule schemas (validation per fact), evaluator (fact_value, matches, decide), rules service (CRUD with clash check, dry_run, run_all in one write transaction), rule routes
-- [ ] Unit tests QA-87, QA-88; API tests QA-29 to QA-35, QA-63 to QA-65, QA-67 to QA-75
+- [x] app/hr rule schemas (validation per fact), evaluator (fact_value, matches, decide), rules service (CRUD with clash check, dry_run, run_all in one write transaction), rule routes
+- [x] Unit tests QA-87, QA-88; API tests QA-29 to QA-35, QA-63 to QA-65, QA-67 to QA-75
 
 ### Step 12 - HR letters, outbox and mail (US-08)
 - [ ] app/hr mail (MailSender port, EmlFileMailSender), letters service (queue, process_outbox with retry schedule, list, retry), letter and outbox routes

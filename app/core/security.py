@@ -76,7 +76,9 @@ def decode_token(token: str, now: datetime) -> TokenClaims:
     try:
         payload = jwt.decode(
             token, _secret(), algorithms=["HS256"],
-            options={"verify_exp": False, "require": ["sub", "exp", "role", "company_id"]},
+            # Times are checked below against the app's clock, not the computer's clock.
+            options={"verify_exp": False, "verify_iat": False, "verify_nbf": False,
+                     "require": ["sub", "exp", "role", "company_id"]},
         )
         if int(payload["exp"]) <= int(now.timestamp()):
             raise TokenError("expired")

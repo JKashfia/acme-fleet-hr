@@ -315,3 +315,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, Step 10 of 16
 
 ---
+
+## Code Generation - Step 11 Complete
+**Timestamp**: 2026-12-15T11:27:51Z
+**User Input**: "next"
+**AI Response**: "Checked the user's Step 10 commit f541484 (10 files, clean tree). Step 11 done: app/hr/schemas.py (RuleCondition validated per fact with errors at condition.window_days; rule bodies; dry-run and run report shapes with OpenAPI examples), app/hr/repository.py (rules, active rule per template, latest letter for company + driver + template since a moment), app/hr/evaluator.py (licence_days_to_expiry in calendar days, blocked_starts from 00:00 Dhaka on the first day of the working-day window, operators, send-or-skip decision with the cool-down next date), app/hr/letters_service.py (queue_letter: pending letter rendered in the driver's language, due now), app/hr/rules_service.py (create and update with 404 naming template_id and 409 RULE_CONFLICT naming the existing rule; plain-words summary; dry run that writes nothing; run of all active rules in one transaction), rule routes in app/hr/router.py (/api/v1/hr/rules, /rules/{id}, /rules/dry-run, /rules/{id}/dry-run, /rules/run). Report choices not fixed by the SRS: items list only drivers who match the rule (send or skip with reason), other drivers count in drivers_checked; the run returns one block per active rule in the dry-run shape with totals sent_to_outbox and skipped, plus all new letter ids. Fix: PyJWT checked a token's issue time against the computer's clock, which refused tokens when the app clock is ahead (tests set the clock to 2026-12-20); expiry is already checked against the app clock, so PyJWT's own time checks are off. Tests: tests/unit/test_rules.py QA-69, QA-87, QA-88; tests/api/test_hr_rules.py QA-29 to QA-35, QA-63 to QA-65, QA-67, QA-68, QA-70 to QA-75. pytest: 84 passed, coverage 93%; ruff passes. Paused for the user's commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 11 of 16
+
+---

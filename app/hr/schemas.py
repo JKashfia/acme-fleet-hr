@@ -1,8 +1,15 @@
-"""HR bodies: templates (SRS-TPL-01). Rules and letters are added in later steps."""
+"""HR bodies: templates (SRS-TPL-01), rules (D-02) and rule reports (SRS-RUL-05/06)."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    ValidationInfo,
+    field_validator,
+)
 
 from app.core.schemas import DhakaDateTime
 
@@ -59,3 +66,170 @@ class TemplateOut(BaseModel):
     subject_bn: str
     body_bn: str
     updated_at: DhakaDateTime
+
+
+# Rules (D-02, SRS-RUL-01)
+
+Fact = Literal["licence_days_to_expiry", "blocked_starts"]
+Operator = Literal["<", "<=", ">", ">=", "=="]
+
+
+class RuleCondition(BaseModel):
+    """What a rule checks. window_days is required for blocked_starts and not allowed
+    for licence_days_to_expiry; errors name condition.window_days."""
+
+    fact: Fact
+    op: Operator
+    value: int = Field(ge=-3650, le=3650)
+    window_days: int | None = Field(default=None, ge=1, le=365, validate_default=True,
+                                    description="Working days; blocked_starts only")
+
+    @field_validator("window_days")
+    @classmethod
+    def _window_matches_fact(cls, window_days: int | None, info: ValidationInfo) -> int | None:
+        fact = info.data.get("fact")
+        if fact == "blocked_starts" and window_days is None:
+            raise ValueError("window_days is required for blocked_starts")
+        if fact == "licence_days_to_expiry" and window_days is not None:
+            raise ValueError("window_days is not allowed for licence_days_to_expiry")
+        return window_days
+
+
+RuleName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+Cooldown = Annotated[int, Field(ge=1, le=365, description="Working days")]
+
+_RULE_EXAMPLE = {
+    "name": "Blocked starts warning",
+    "condition": {"fact": "blocked_starts", "op": ">=", "value": 3, "window_days": 10},
+    "template_id": 1,
+    "cooldown_days": 30,
+    "active": True,
+}
+
+
+class RuleCreate(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"examples": [_RULE_EXAMPLE]})
+
+    name: RuleName
+    condition: RuleCondition
+    template_id: int
+    cooldown_days: Cooldown = 30
+    active: bool = True
+
+
+class RuleUpdate(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"examples": [{"active": False}]})
+
+    # A field may be left out, but not set to null; a condition is replaced whole.
+    name: RuleName = Field(default=None)
+    condition: RuleCondition = Field(default=None)
+    template_id: int = Field(default=None)
+    cooldown_days: Cooldown = Field(default=None)
+    active: bool = Field(default=None)
+
+
+class RuleOut(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"examples": [{
+        "id": 4, "company_id": 1, **_RULE_EXAMPLE,
+        "summary": "Drivers with 3 or more blocked trip starts in the last 10 working days "
+                   "get letter 'blocked-starts-warning'; cool-down 30 working days",
+        "created_at": "2026-12-14T10:00:00+06:00", "updated_at": "2026-12-14T10:00:00+06:00",
+    }]})
+
+    id: int
+    company_id: int
+    name: str
+    condition: RuleCondition
+    template_id: int
+    cooldown_days: int
+    active: bool
+    summary: str
+    created_at: DhakaDateTime
+    updated_at: DhakaDateTime
+
+
+# Dry run and run reports (SRS-RUL-05, SRS-RUL-06)
+
+class Preview(BaseModel):
+    subject: str
+    body: str
+
+
+class ReportItem(BaseModel):
+    driver_id: int
+    driver_name: str
+    language: Literal["en", "bn"]
+    fact_value: int
+    decision: Literal["send", "skip", "sent_to_outbox", "skipped"]
+    reason: str
+    preview: Preview
+    letter_id: int | None = None
+
+
+class DryRunTotals(BaseModel):
+    drivers_checked: int
+    matched: int
+    would_send: int
+    would_skip: int
+
+
+class DryRunReport(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"examples": [{
+        "rule_id": 4,
+        "rule_summary": "Drivers with 3 or more blocked trip starts in the last 10 working "
+                        "days get letter 'blocked-starts-warning'; cool-down 30 working days",
+        "evaluated_at_dhaka": "2026-12-14T10:00:00+06:00",
+        "totals": {"drivers_checked": 110, "matched": 1, "would_send": 1, "would_skip": 0},
+        "items": [{
+            "driver_id": 7, "driver_name": "আবদুল করিম", "language": "bn", "fact_value": 3,
+            "decision": "send", "reason": "condition met",
+            "preview": {"subject": "সতর্কতা: ৩টি ট্রিপ শুরু আটকে গেছে",
+                        "body": "প্রিয় আবদুল করিম, ..."},
+            "letter_id": None,
+        }],
+    }]})
+
+    rule_id: int | None
+    rule_summary: str
+    evaluated_at_dhaka: str
+    totals: DryRunTotals
+    items: list[ReportItem]
+
+
+class RunTotals(BaseModel):
+    drivers_checked: int
+    matched: int
+    sent_to_outbox: int
+    skipped: int
+
+
+class RuleRunReport(BaseModel):
+    rule_id: int
+    rule_summary: str
+    totals: RunTotals
+    items: list[ReportItem]
+
+
+class RunReport(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"examples": [{
+        "evaluated_at_dhaka": "2026-12-14T10:00:00+06:00",
+        "rules": [{
+            "rule_id": 4,
+            "rule_summary": "Drivers with 3 or more blocked trip starts in the last 10 "
+                            "working days get letter 'blocked-starts-warning'; "
+                            "cool-down 30 working days",
+            "totals": {"drivers_checked": 110, "matched": 1, "sent_to_outbox": 1, "skipped": 0},
+            "items": [{
+                "driver_id": 7, "driver_name": "আবদুল করিম", "language": "bn", "fact_value": 3,
+                "decision": "sent_to_outbox", "reason": "condition met",
+                "preview": {"subject": "সতর্কতা: ৩টি ট্রিপ শুরু আটকে গেছে",
+                            "body": "প্রিয় আবদুল করিম, ..."},
+                "letter_id": 15,
+            }],
+        }],
+        "letter_ids": [15],
+    }]})
+
+    evaluated_at_dhaka: str
+    rules: list[RuleRunReport]
+    letter_ids: list[int]
