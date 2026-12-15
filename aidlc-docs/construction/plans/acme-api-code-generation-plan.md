@@ -95,9 +95,9 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] Unit test QA-89; API tests QA-36 to QA-40, QA-62, QA-76 to QA-79
 
 ### Step 13 - API layer wiring and documentation
-- [ ] app/main.py: create_app() with routers, error handlers, request logging, OpenAPI title, tags and examples (success and error responses per route)
-- [ ] app/export_openapi.py and docs/api/openapi.json generated from the app
-- [ ] API tests: QA-92 to QA-94, QA-96
+- [x] app/main.py: create_app() with routers, error handlers, request logging, OpenAPI title, tags and examples (success and error responses per route)
+- [x] app/export_openapi.py and docs/api/openapi.json generated from the app
+- [x] API tests: QA-92 to QA-94, QA-96
 
 ### Step 14 - Seed data (DoD-10)
 - [ ] app/seed.py: three companies; per company a fleet manager, an HR officer and drivers (English and Bangla names, some documents expired or expiring); trucks; trips in each status; bilingual templates and rules; a few blocked starts and letters
