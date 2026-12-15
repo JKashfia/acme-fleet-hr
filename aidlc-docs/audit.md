@@ -339,3 +339,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, Step 13 of 16
 
 ---
+
+## Code Generation - Step 14 Complete
+**Timestamp**: 2026-12-15T12:05:21Z
+**User Input**: "next"
+**AI Response**: "Checked the user's Step 13 commit 46d6f31 (7 files, clean tree). Step 14 done: app/seed.py (python -m app.seed): three invented companies (Meghna Traders, Padma Foods, Jamuna Textiles) with 80 trucks and 110 drivers in all; per company a fleet manager, an HR officer and two driver logins (one Bangla, one English); English and Bangla driver names; expiry dates relative to today in Dhaka with some expired and some within 20 days; two trips in each status; the two bilingual templates with an active rule each; three blocked starts for one driver; one sent and one failed letter. Passwords come from SEED_PASSWORD (the command stops with a message if it is empty); running it again adds nothing; it prints the usernames, never the password. Test tests/api/test_seed.py QA-95. End-to-end check on a scratch database (deleted afterwards): alembic upgrade head, seed, seed again, seed without a password; then through the real app: driver home screen in Bangla, HR rule run queued 9 letters, the outbox wrote 9 UTF-8 .eml files, Bangla name search worked. Two fixes from that check: JWT_SECRET must now be at least 32 characters (PyJWT warns below that; .env.example comment updated), and the Makefile run target adds --no-access-log because uvicorn's access log prints full URLs including search text, while the app's own request log already records each request without personal data. pytest: 102 passed, coverage 94%; ruff passes. Paused for the user's commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 14 of 16
+
+---

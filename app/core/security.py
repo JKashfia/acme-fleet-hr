@@ -13,6 +13,7 @@ from app.core.config import get_settings
 
 _ALGORITHM = "pbkdf2_sha256"
 _ITERATIONS = 390_000
+MIN_SECRET_LENGTH = 32  # HS256 needs a key of at least 256 bits
 
 
 def _b64(raw: bytes) -> str:
@@ -53,8 +54,10 @@ class TokenError(Exception):
 
 def _secret() -> str:
     secret = get_settings().jwt_secret
-    if not secret:
-        raise RuntimeError("JWT_SECRET is not set: put a long random value in .env")
+    if len(secret) < MIN_SECRET_LENGTH:
+        raise RuntimeError(
+            f"JWT_SECRET must be at least {MIN_SECRET_LENGTH} characters: put a long random "
+            "value in .env")
     return secret
 
 

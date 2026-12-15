@@ -100,8 +100,8 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] API tests: QA-92 to QA-94, QA-96
 
 ### Step 14 - Seed data (DoD-10)
-- [ ] app/seed.py: three companies; per company a fleet manager, an HR officer and drivers (English and Bangla names, some documents expired or expiring); trucks; trips in each status; bilingual templates and rules; a few blocked starts and letters
-- [ ] API test: QA-95
+- [x] app/seed.py: three companies; per company a fleet manager, an HR officer and drivers (English and Bangla names, some documents expired or expiring); trucks; trips in each status; bilingual templates and rules; a few blocked starts and letters
+- [x] API test: QA-95
 
 ### Step 15 - Project documentation
 - [ ] README.md (at least 150 words; headings Setup, Usage, Test; for install, migrate, seed, run and test give both the make command and the plain Windows PowerShell equivalent using a .venv; how to try each role with the seed users)

@@ -13,7 +13,7 @@ seed:
 	$(PYTHON) -m app.seed
 
 run:
-	$(PYTHON) -m uvicorn app.main:app --reload
+	$(PYTHON) -m uvicorn app.main:app --reload --no-access-log
 
 openapi:
 	$(PYTHON) -m app.export_openapi
