@@ -59,8 +59,8 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] QA-80 to QA-83, QA-90 and QA-91, plus a test that every error code has English and Bangla messages
 
 ### Step 4 - Repository layer: models and migrations
-- [ ] SQLAlchemy models for the 10 tables in their feature folders, with app/models.py importing all of them
-- [ ] alembic.ini, alembic/env.py (URL from settings), alembic/versions/0001_initial.py creating every table, unique constraint and index in the ERD
+- [x] SQLAlchemy models for the 10 tables in their feature folders, with app/models.py importing all of them
+- [x] alembic.ini, alembic/env.py (URL from settings), alembic/versions/0001_initial.py creating every table, unique constraint and index in the ERD
 
 ### Step 5 - Test fixtures (tests/conftest.py)
 - [ ] Fresh SQLite database per test created with the Alembic migration, a FixedClock at 2026-12-14 (Dhaka), a fake mail sender, factories for companies, users, trucks, drivers and trips, and token helpers per role
