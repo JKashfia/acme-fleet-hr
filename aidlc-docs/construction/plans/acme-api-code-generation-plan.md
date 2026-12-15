@@ -16,6 +16,7 @@ This plan is the single source of truth for Code Generation. Steps run in order,
 | Interfaces | 31 operations in SRS section 5; error codes in SRS section 6 |
 | Database entities owned | All 10 tables in the ERD (application-design.md section 3) |
 | Tests | Named after the QA checkpoints (qa-checkpoints.md); executed in Build and Test |
+| Working mode | The AI stops after each step so the user can commit; the AI never runs git commit or git push |
 
 ## Libraries (pinned in requirements.txt and requirements-dev.txt, which serve as the lock files)
 
@@ -45,11 +46,11 @@ Versions are the latest releases without known high or critical vulnerabilities,
 ## Steps
 
 ### Step 1 - Project structure setup
-- [ ] pyproject.toml (project metadata, pytest and coverage settings, ruff settings), requirements.txt, requirements-dev.txt
-- [ ] .env.example listing every setting: DATABASE_URL, JWT_SECRET, JWT_EXPIRES_MINUTES, MAIL_OUTPUT_DIR, MAIL_FAIL_MODE, LOG_LEVEL, plus the seed password setting chosen in Question 1
-- [ ] .gitignore: keep the existing file and add the AI tool folders not yet listed (.cursor/, .kiro/, .amazonq/, .windsurf/, .continue/, .aider*, .codex/), plus mail_out/ and *.db
-- [ ] Makefile with install, migrate, seed, run, openapi, lint and test targets (test = pytest with coverage)
-- [ ] Empty packages: app/, app/core, app/auth, app/fleet, app/trips, app/idempotency, app/mobile, app/hr, tests/unit, tests/api
+- [x] pyproject.toml (project metadata, pytest and coverage settings, ruff settings), requirements.txt, requirements-dev.txt
+- [x] .env.example listing every setting: DATABASE_URL, JWT_SECRET, JWT_EXPIRES_MINUTES, MAIL_OUTPUT_DIR, MAIL_FAIL_MODE, LOG_LEVEL, plus the seed password setting chosen in Question 1
+- [x] .gitignore: keep the existing file and add the AI tool folders not yet listed (.cursor/, .kiro/, .amazonq/, .windsurf/, .continue/, .aider*, .codex/), plus mail_out/ and *.db
+- [x] Makefile with install, migrate, seed, run, openapi, lint and test targets (test = pytest with coverage)
+- [x] Empty packages: app/, app/core, app/auth, app/fleet, app/trips, app/idempotency, app/mobile, app/hr, tests/unit, tests/api
 
 ### Step 2 - Core business logic (app/core)
 - [ ] config.py, database.py, errors.py (AppError, handlers for 422 with details.fields and 500 without trace), i18n.py (en and bn message catalogue), clock.py, dates.py (Dhaka date, is_valid_on, working days, cool-down next date, Dhaka ISO), security.py (PBKDF2 hashing, JWT), pagination.py, logging.py (no personal data)
@@ -103,7 +104,7 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [ ] API test: QA-95
 
 ### Step 15 - Project documentation
-- [ ] README.md (at least 150 words; headings Setup, Usage, Test with exact commands; how to try each role with the seed users)
+- [ ] README.md (at least 150 words; headings Setup, Usage, Test; for install, migrate, seed, run and test give both the make command and the plain Windows PowerShell equivalent using a .venv; how to try each role with the seed users)
 - [ ] SUBMISSION.md from the instructions' sample, filled with the answers to Question 2 (stack: python, project: project-3, track: code)
 
 ### Step 16 - Code summaries (aidlc-docs/construction/acme-api/code/)
@@ -122,7 +123,7 @@ B) The seed command generates a random password per user and prints the list onc
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - SEED_PASSWORD from .env, blank in .env.example
 
 ## Question 2
 What should SUBMISSION.md say for your name and repo? (No angle-bracket placeholder may be left in it.)
@@ -131,7 +132,7 @@ A) Name "Kashfia" (from your git settings); write the GitHub repo as owner/name 
 
 B) Other (please give the name and repo after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B - Name Kashfia, repo JKashfia/acme-fleet-hr, project-3, track code, stack python
 
 ## Question 3
 The tests cover 98 QA checkpoints. Given the limited time, which tests should Code Generation write?
@@ -142,4 +143,4 @@ B) Story scenarios, business rules and gates only (QA-01 to QA-40 and QA-80 to Q
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - All 98 checkpoints

@@ -226,3 +226,20 @@ Constraints:
 **Context**: CONSTRUCTION - Code Generation Part 1, Steps 5-7 (approval gate)
 
 ---
+
+## Code Generation - Plan Approval
+**Timestamp**: 2026-12-15T06:56:50Z
+**User Input**: "Approved. Answers: (1) SEED_PASSWORD from .env, blank in .env.example. (2) Name Kashfia, repo JKashfia/acme-fleet-hr, project-3, track code, stack python. (3) All 98 checkpoints.
+Extra: I am on Windows PowerShell without make. In README.md give both the make commands and plain PowerShell equivalents for install, migrate, seed, run and test (use a .venv). README needs at least 150 words and headings Setup, Usage and Test. Do not run git commit or git push; I commit myself after each step."
+**AI Response**: "Code generation plan approved. Recorded answers in the plan's [Answer]: lines (Q1 A, Q2 B with name Kashfia and repo JKashfia/acme-fleet-hr, Q3 A). Updated Step 15 to require make and plain PowerShell (.venv) commands in README.md. Added working mode: AI stops after each plan step so the user can commit; no git commit or push by the AI. Marked Part 1 complete; starting Part 2 with Step 1."
+**Context**: CONSTRUCTION - Code Generation Part 1 approved; Part 2 started
+
+---
+
+## Code Generation - Step 1 Complete
+**Timestamp**: 2026-12-15T06:58:27Z
+**User Input**: "(none)"
+**AI Response**: "Step 1 (project structure setup) done: requirements.txt and requirements-dev.txt pinned from the resolved versions in .venv (fastapi 0.168.1, uvicorn 0.57.0, SQLAlchemy 2.1.10, alembic 1.20.1, pydantic 2.14.4, pydantic-settings 2.16.4, PyJWT 2.15.1, tzdata 2026.6; dev pytest 9.2.0, pytest-cov 7.1.0, httpx 0.29.0, ruff 0.17.7, pip-audit 2.10.1, openpyxl 3.1.5), pyproject.toml (pytest with coverage reports, ruff with max complexity 15), .env.example (every setting; JWT_SECRET and SEED_PASSWORD blank), Makefile (install, migrate, seed, run, openapi, lint, audit, test), .gitignore additions (other AI tool folders, mail_out/), empty packages under app/ and tests/. ruff check passes. Paused for the user's commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 1 of 16
+
+---

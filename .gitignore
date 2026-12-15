@@ -231,3 +231,16 @@ htmlcov/
 
 _bmad-output/
 docs-input/
+
+# Other AI tool folders (HR module rules: never commit AI tool folders or settings)
+.cursor/
+.kiro/
+.amazonq/
+.windsurf/
+.continue/
+.aider*
+.codex/
+.gemini/
+
+# Local app output
+mail_out/
