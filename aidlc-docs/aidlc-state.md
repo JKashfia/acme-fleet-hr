@@ -4,8 +4,8 @@
 - **Project Name**: Acme Logistics - Fleet and HR letters (project-3)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-11T10:11:40Z
-- **Current Phase**: CONSTRUCTION
-- **Current Stage**: CONSTRUCTION - Build and Test complete; awaiting approval (next: Operations)
+- **Current Phase**: OPERATIONS (placeholder) - workflow complete
+- **Current Stage**: Workflow complete (Build and Test approved 2026-12-15T12:48:03Z; Operations is a placeholder)
 - **Course instructions**: C:\Users\BS01449\Downloads\hr-module-common-instructions.md (applies to every HR project)
 - **Brief**: docs-input/hr-question-paper-project-3.md
 - **Time Budget**: 4 hours total (keep scope small)
@@ -72,7 +72,7 @@
 - [-] NFR Design - SKIP (NFR Requirements skipped; patterns covered in Application Design)
 - [-] Infrastructure Design - SKIP (local SQLite, no Docker or cloud)
 - [x] Code Generation - EXECUTE (COMPLETE - code approved 2026-12-15T12:29:00Z)
-- [x] Build and Test - EXECUTE (COMPLETE 2026-12-15T12:34:31Z; awaiting approval; instructions and results in construction/build-and-test/)
+- [x] Build and Test - EXECUTE (COMPLETE 2026-12-15T12:34:31Z; approved 2026-12-15T12:48:03Z; instructions and results in construction/build-and-test/)
 
 ### OPERATIONS PHASE
-- [ ] Operations (placeholder)
+- [-] Operations (placeholder in AI-DLC; no activities, workflow ends after Build and Test)
