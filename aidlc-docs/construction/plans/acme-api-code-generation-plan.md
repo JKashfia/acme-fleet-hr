@@ -104,8 +104,8 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] API test: QA-95
 
 ### Step 15 - Project documentation
-- [ ] README.md (at least 150 words; headings Setup, Usage, Test; for install, migrate, seed, run and test give both the make command and the plain Windows PowerShell equivalent using a .venv; how to try each role with the seed users)
-- [ ] SUBMISSION.md from the instructions' sample, filled with the answers to Question 2 (stack: python, project: project-3, track: code)
+- [x] README.md (at least 150 words; headings Setup, Usage, Test; for install, migrate, seed, run and test give both the make command and the plain Windows PowerShell equivalent using a .venv; how to try each role with the seed users)
+- [x] SUBMISSION.md from the instructions' sample, filled with the answers to Question 2 (stack: python, project: project-3, track: code)
 
 ### Step 16 - Code summaries (aidlc-docs/construction/acme-api/code/)
 - [ ] code-summary.md: files created per component, how each story and QA checkpoint maps to code and tests

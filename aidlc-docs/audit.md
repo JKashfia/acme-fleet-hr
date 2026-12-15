@@ -347,3 +347,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, Step 14 of 16
 
 ---
+
+## Code Generation - Step 15 Complete
+**Timestamp**: 2026-12-15T12:17:53Z
+**User Input**: "next"
+**AI Response**: "Checked the user's Step 14 commit dba8715 (7 files, clean tree). Step 15 done: README.md (707 words; headings Setup, Usage and Test; make and plain PowerShell .venv commands for install, migrate, seed, run and test, plus lint, audit and OpenAPI export; how to make JWT_SECRET; the seed logins per role; a PowerShell example of an HR run and outbox send) and SUBMISSION.md from the instructions' sample (name Kashfia, repo JKashfia/acme-fleet-hr, project-3, track code, stack python). The sample's checklist line about template lines was reworded so the file holds no angle-bracket placeholder itself. Checklist checked before ticking: every business document has its BMAD agent line; no .env, database or .claude file is tracked; tests pass (102) and ruff passes. Left unticked: 'repo is public' (the gh tool is not installed here, so it could not be checked) and 'no template placeholder line in aidlc-docs' (two remain: the error-message example in requirement-verification-questions.md line 106, and the Step 13 entry of this audit log, which quoted the placeholder pattern); asked the user how to resolve them. Paused for the user's answer and commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 15 of 16
+
+---
