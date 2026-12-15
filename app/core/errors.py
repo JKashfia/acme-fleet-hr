@@ -10,6 +10,7 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.i18n import message
@@ -62,6 +63,42 @@ def validation_fields(errors: list[dict[str, Any]]) -> list[dict[str, str]]:
             "reason": str(error.get("msg", "Invalid value")),
         })
     return fields
+
+
+class ErrorBody(BaseModel):
+    code: str
+    message: str
+    details: dict[str, Any]
+
+
+# One example body per status for the OpenAPI document (SRS-DOC-01).
+_EXAMPLE_VALUES = {"field": "plate_number", "status": "completed", "target": "started"}
+_EXAMPLE_CODES = {
+    400: ("IDEMPOTENCY_KEY_REQUIRED", {}),
+    401: ("AUTH_REQUIRED", {}),
+    403: ("FORBIDDEN", {}),
+    404: ("NOT_FOUND", {}),
+    409: ("DUPLICATE", {}),
+    422: ("VALIDATION_ERROR", {"fields": [
+        {"field": "licence_expiry", "location": "body", "reason": "Field required"}]}),
+    500: ("INTERNAL_ERROR", {}),
+}
+
+
+def error_responses(*statuses: int, examples: dict[int, tuple[str, dict[str, Any]]] | None = None
+                    ) -> dict[int | str, dict[str, Any]]:
+    """OpenAPI 'responses' entries with an example error body for each status."""
+    chosen = _EXAMPLE_CODES | (examples or {})
+    responses: dict[int | str, dict[str, Any]] = {}
+    for status in statuses:
+        code, details = chosen[status]
+        responses[status] = {
+            "model": ErrorBody,
+            "description": message(code, "en"),
+            "content": {"application/json": {
+                "example": error_body(code, "en", details, **_EXAMPLE_VALUES)}},
+        }
+    return responses
 
 
 async def _app_error_handler(request: Request, exc: AppError) -> JSONResponse:

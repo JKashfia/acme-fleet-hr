@@ -1,7 +1,9 @@
 """Source of the current time, so tests can fix "now"."""
 
 from datetime import UTC, datetime
-from typing import Protocol
+from typing import Annotated, Protocol
+
+from fastapi import Depends
 
 
 class Clock(Protocol):
@@ -33,3 +35,7 @@ _clock: Clock = SystemClock()
 def get_clock() -> Clock:
     """FastAPI dependency returning the current clock (tests override it)."""
     return _clock
+
+
+# Route parameter type for the clock.
+ClockDep = Annotated[Clock, Depends(get_clock)]

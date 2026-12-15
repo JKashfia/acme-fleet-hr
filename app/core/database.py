@@ -3,7 +3,9 @@
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from functools import lru_cache
+from typing import Annotated
 
+from fastapi import Depends
 from sqlalchemy import DateTime, Engine, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from sqlalchemy.types import TypeDecorator
@@ -64,3 +66,7 @@ def get_session() -> Iterator[Session]:
     factory = sessionmaker(bind=get_engine(), expire_on_commit=False)
     with factory() as session:
         yield session
+
+
+# Route parameter type for the request's session.
+SessionDep = Annotated[Session, Depends(get_session)]

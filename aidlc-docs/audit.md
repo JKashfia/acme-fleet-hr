@@ -275,3 +275,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, Step 5 of 16
 
 ---
+
+## Code Generation - Step 6 Complete
+**Timestamp**: 2026-12-15T10:30:44Z
+**User Input**: "next"
+**AI Response**: "Checked the user's Step 5 commit 9614442 (4 files, clean tree). Plan change: QA-25 and QA-57 moved to Step 7 and QA-60 to Step 10, because they need a protected staff or HR route, which only exists from those steps; no test-only endpoint was added. Step 6 done: app/auth schemas (with OpenAPI examples), repository, service (staff and driver login; a wrong username and a wrong password give the same 401 AUTH_INVALID_CREDENTIALS, and an unknown username still checks a dummy hash so timing does not reveal it), dependencies (get_current_user: 401 AUTH_REQUIRED for a missing, invalid or expired token or a changed user; require_role: 403 FORBIDDEN; drivers' language set for mobile messages; only user id and company id kept for the request log), router for POST /api/v1/auth/login, included in app/main.py. app/core/errors.py: error_responses() adds an example error body per status to a route's OpenAPI entry (SRS-DOC-01). app/core/database.py and clock.py: SessionDep and ClockDep (Annotated dependencies, the FastAPI style that also satisfies ruff B008). Tests tests/api/test_auth.py: QA-21 test_staff_login_returns_token_with_role_and_company, QA-22 test_login_with_wrong_password_returns_401, QA-58 test_driver_cannot_use_staff_login. pytest: 10 passed; ruff passes. Paused for the user's commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 6 of 16
+
+---

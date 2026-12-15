@@ -66,12 +66,12 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] Fresh SQLite database per test created with the Alembic migration, a FixedClock at 2026-12-14 (Dhaka), a fake mail sender, factories for companies, users, trucks, drivers and trips, and token helpers per role
 
 ### Step 6 - Auth (US-05)
-- [ ] app/auth: models, schemas, repository, service, dependencies (get_current_user, require_role), router for POST /api/v1/auth/login
-- [ ] API tests: QA-21, QA-22, QA-25, QA-57, QA-58, QA-60
+- [x] app/auth: models, schemas, repository, service, dependencies (get_current_user, require_role), router for POST /api/v1/auth/login
+- [x] API tests: QA-21, QA-22, QA-58 (QA-25 and QA-57 moved to Step 7 and QA-60 to Step 10: they need a protected staff or HR route, which only exists from those steps)
 
 ### Step 7 - Fleet (US-01)
 - [ ] app/fleet: schemas with OpenAPI examples, repository (company_id on every function), service, documents.check_documents, router for trucks and drivers (paging, sorting, q search)
-- [ ] API tests: QA-01 to QA-05, QA-23, QA-24, QA-41 to QA-45, QA-59, QA-61
+- [ ] API tests: QA-01 to QA-05, QA-23, QA-24, QA-25, QA-41 to QA-45, QA-57, QA-59, QA-61
 
 ### Step 8 - Trips (US-02)
 - [ ] app/trips: schemas, repository (including blocked-start events), service (assign, cancel, list, start, complete), router for /api/v1/trips
@@ -84,7 +84,7 @@ Versions are the latest releases without known high or critical vulnerabilities,
 
 ### Step 10 - HR templates (US-06)
 - [ ] app/hr template_engine (validate, render, letter_values with Bangla digits), templates service, template routes
-- [ ] Unit tests QA-84 to QA-86; API tests QA-26 to QA-28, QA-66
+- [ ] Unit tests QA-84 to QA-86; API tests QA-26 to QA-28, QA-60, QA-66
 
 ### Step 11 - HR rules, dry run and run (US-06, US-07)
 - [ ] app/hr rule schemas (validation per fact), evaluator (fact_value, matches, decide), rules service (CRUD with clash check, dry_run, run_all in one write transaction), rule routes
