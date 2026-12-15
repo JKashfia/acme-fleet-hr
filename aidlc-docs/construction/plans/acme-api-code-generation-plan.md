@@ -34,14 +34,14 @@ Versions are the latest releases without known high or critical vulnerabilities,
 
 ## Story Checklist
 
-- [ ] US-01 Keep trucks and drivers with their document expiry dates
-- [ ] US-02 Assign or cancel a trip, blocked when a document is not valid on the planned date
-- [ ] US-03 See my profile, document status and trips in one call
-- [ ] US-04 Start and complete a trip safely on retry
-- [ ] US-05 Sign in and see only my own company's records
-- [ ] US-06 Write bilingual templates and rules that are checked on save and cannot clash
-- [ ] US-07 Dry-run a rule and run all rules, each letter once per cool-down
-- [ ] US-08 Deliver letters in the driver's language and retry when mail fails
+- [x] US-01 Keep trucks and drivers with their document expiry dates
+- [x] US-02 Assign or cancel a trip, blocked when a document is not valid on the planned date
+- [x] US-03 See my profile, document status and trips in one call
+- [x] US-04 Start and complete a trip safely on retry
+- [x] US-05 Sign in and see only my own company's records
+- [x] US-06 Write bilingual templates and rules that are checked on save and cannot clash
+- [x] US-07 Dry-run a rule and run all rules, each letter once per cool-down
+- [x] US-08 Deliver letters in the driver's language and retry when mail fails
 
 ## Steps
 
@@ -108,7 +108,7 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] SUBMISSION.md from the instructions' sample, filled with the answers to Question 2 (stack: python, project: project-3, track: code)
 
 ### Step 16 - Code summaries (aidlc-docs/construction/acme-api/code/)
-- [ ] code-summary.md: files created per component, how each story and QA checkpoint maps to code and tests
+- [x] code-summary.md: files created per component, how each story and QA checkpoint maps to code and tests
 
 ## Questions
 

@@ -363,3 +363,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, after Step 15 (course rule: no template line left)
 
 ---
+
+## Code Generation - Step 16 Complete
+**Timestamp**: 2026-12-15T12:24:28Z
+**User Input**: "next"
+**AI Response**: "Checked the user's commit edf4542 (3 files, clean tree). Step 16 done: aidlc-docs/construction/acme-api/code/code-summary.md (files per component, stories to code and tests, business rules and gates to tests, choices made during code generation). Checked by script: all 98 checkpoints in qa-checkpoints.md have a test of the same name; 102 tests in all (four more are named after SRS-MOB-04, SRS-AUTH-02, SRS-OUT-05 and SRS-OUT-04). Ticked Step 16 and the story checklist US-01 to US-08 in the plan (the story boxes had not been ticked step by step; all eight are now generated and tested). Updated aidlc-state.md: all 16 steps generated, awaiting code approval. Presented the Code Generation completion message with Request Changes or Continue to Build and Test."
+**Context**: CONSTRUCTION - Code Generation Part 2 complete; awaiting approval
+
+---

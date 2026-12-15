@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-11T10:11:40Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: CONSTRUCTION - Code Generation, Part 2 Generation (unit acme-api), step by step with a pause after each step for the user's commit
+- **Current Stage**: CONSTRUCTION - Code Generation, Part 2 Generation complete (unit acme-api, 16 of 16 steps); awaiting the user's approval of the generated code
 - **Course instructions**: C:\Users\BS01449\Downloads\hr-module-common-instructions.md (applies to every HR project)
 - **Brief**: docs-input/hr-question-paper-project-3.md
 - **Time Budget**: 4 hours total (keep scope small)
@@ -71,7 +71,7 @@
 - [-] NFR Requirements - SKIP (stack fixed, NFRs written)
 - [-] NFR Design - SKIP (NFR Requirements skipped; patterns covered in Application Design)
 - [-] Infrastructure Design - SKIP (local SQLite, no Docker or cloud)
-- [ ] Code Generation - EXECUTE (IN PROGRESS - plan approved 2026-12-15T06:56:50Z; Part 2 Generation)
+- [ ] Code Generation - EXECUTE (IN PROGRESS - plan approved 2026-12-15T06:56:50Z; all 16 steps generated; awaiting code approval)
 - [ ] Build and Test - EXECUTE
 
 ### OPERATIONS PHASE
