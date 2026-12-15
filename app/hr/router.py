@@ -1,4 +1,4 @@
-"""HR routes (HR officers only): templates and rules. Letters and the outbox follow."""
+"""HR routes (HR officers only): templates, rules, letters and the outbox."""
 
 from typing import Annotated
 
@@ -9,10 +9,14 @@ from app.core.clock import ClockDep
 from app.core.database import SessionDep
 from app.core.errors import error_responses
 from app.core.pagination import Page, PageDep, page_of
-from app.hr import rules_service, templates_service
+from app.hr import letters_service, rules_service, templates_service
 from app.hr.evaluator import RuleSpec
+from app.hr.mail import MailSender, get_mail_sender
 from app.hr.schemas import (
     DryRunReport,
+    LetterOut,
+    LetterStatus,
+    OutboxResult,
     RuleCreate,
     RuleOut,
     RuleUpdate,
@@ -142,3 +146,42 @@ def dry_run_rule(rule_id: int, user: HrOfficer, session: SessionDep, clock: Cloc
     rule = rules_service.get_rule(session, user.company_id, rule_id)
     return rules_service.dry_run(session, user.company_id, rules_service.spec_of(rule),
                                  clock.now_utc())
+
+
+# Letters and outbox
+
+_RETRY_ERRORS = {422: ("VALIDATION_ERROR", {"fields": [{
+    "field": "status", "location": "path",
+    "reason": "Only failed letters can be retried; this letter is sent"}]})}
+
+
+@router.get("/letters", tags=["HR letters"], response_model=Page[LetterOut],
+            summary="List letters",
+            description="Paged and sorted (id, created_at, status; newest first by default); "
+                        "filter by status and driver_id.",
+            responses=error_responses(401, 403, 422))
+def list_letters(user: HrOfficer, session: SessionDep, page: PageDep,
+                 status: Annotated[LetterStatus | None, Query()] = None,
+                 driver_id: Annotated[int | None, Query()] = None):
+    items, total = letters_service.list_letters(session, user.company_id, status, driver_id,
+                                                page)
+    return page_of(items, page, total)
+
+
+@router.post("/letters/{letter_id}/retry", tags=["HR letters"], response_model=LetterOut,
+             summary="Retry a failed letter",
+             description="Moves a failed letter back to pending with attempts reset.",
+             responses=error_responses(401, 403, 404, 422, examples=_RETRY_ERRORS))
+def retry_letter(letter_id: int, user: HrOfficer, session: SessionDep, clock: ClockDep):
+    return letters_service.retry_letter(session, user.company_id, letter_id, clock.now_utc())
+
+
+@router.post("/outbox/process", tags=["HR letters"], response_model=OutboxResult,
+             summary="Send due letters",
+             description="Sends the company's pending letters that are due. A failed send is "
+                         "retried 1, 5, 15 and 60 minutes later; after the fifth failure the "
+                         "letter is marked failed.",
+             responses=error_responses(401, 403))
+def process_outbox(user: HrOfficer, session: SessionDep, clock: ClockDep,
+                   sender: Annotated[MailSender, Depends(get_mail_sender)]):
+    return letters_service.process_outbox(session, user.company_id, sender, clock.now_utc())

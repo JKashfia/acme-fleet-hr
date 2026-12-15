@@ -91,8 +91,8 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] Unit tests QA-87, QA-88; API tests QA-29 to QA-35, QA-63 to QA-65, QA-67 to QA-75
 
 ### Step 12 - HR letters, outbox and mail (US-08)
-- [ ] app/hr mail (MailSender port, EmlFileMailSender), letters service (queue, process_outbox with retry schedule, list, retry), letter and outbox routes
-- [ ] Unit test QA-89; API tests QA-36 to QA-40, QA-62, QA-76 to QA-79
+- [x] app/hr mail (MailSender port, EmlFileMailSender), letters service (queue, process_outbox with retry schedule, list, retry), letter and outbox routes
+- [x] Unit test QA-89; API tests QA-36 to QA-40, QA-62, QA-76 to QA-79
 
 ### Step 13 - API layer wiring and documentation
 - [ ] app/main.py: create_app() with routers, error handlers, request logging, OpenAPI title, tags and examples (success and error responses per route)

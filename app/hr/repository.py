@@ -13,6 +13,11 @@ RULE_SORTS = {
     "name": LetterRule.name,
     "created_at": LetterRule.created_at,
 }
+LETTER_SORTS = {
+    "id": Letter.id,
+    "created_at": Letter.created_at,
+    "status": Letter.status,
+}
 TEMPLATE_SORTS = {
     "id": LetterTemplate.id,
     "key": LetterTemplate.key,
@@ -77,3 +82,26 @@ def latest_letter_since(session: Session, company_id: int, driver_id: int, templ
         Letter.company_id == company_id, Letter.driver_id == driver_id,
         Letter.template_id == template_id, Letter.created_at >= since_utc,
     ).order_by(Letter.created_at.desc(), Letter.id.desc()).limit(1))
+
+
+def get_letter(session: Session, company_id: int, letter_id: int) -> Letter | None:
+    return session.scalar(select(Letter).where(
+        Letter.id == letter_id, Letter.company_id == company_id))
+
+
+def due_letters(session: Session, company_id: int, now: datetime) -> list[Letter]:
+    """Pending letters whose next attempt time has come, oldest first."""
+    return list(session.scalars(select(Letter).where(
+        Letter.company_id == company_id, Letter.status == "pending",
+        Letter.next_attempt_at <= now,
+    ).order_by(Letter.next_attempt_at, Letter.id)))
+
+
+def list_letters(session: Session, company_id: int, status: str | None, driver_id: int | None,
+                 params: PageParams) -> tuple[list[Letter], int]:
+    query = select(Letter).where(Letter.company_id == company_id)
+    if status is not None:
+        query = query.where(Letter.status == status)
+    if driver_id is not None:
+        query = query.where(Letter.driver_id == driver_id)
+    return paginate(session, query, params, LETTER_SORTS, "-created_at", Letter.id)

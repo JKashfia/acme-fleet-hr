@@ -233,3 +233,44 @@ class RunReport(BaseModel):
     evaluated_at_dhaka: str
     rules: list[RuleRunReport]
     letter_ids: list[int]
+
+
+# Letters and outbox (SRS-OUT-01, SRS-OUT-02)
+
+LetterStatus = Literal["pending", "sent", "failed"]
+
+
+class LetterOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True, json_schema_extra={"examples": [{
+        "id": 15, "company_id": 1, "driver_id": 7, "template_id": 1, "rule_id": 4,
+        "language": "bn", "subject": "সতর্কতা: ৩টি ট্রিপ শুরু আটকে গেছে",
+        "body": "প্রিয় আবদুল করিম, ...", "to_email": "karim@example.com", "status": "failed",
+        "attempts": 5, "next_attempt_at": None,
+        "last_error": "MailError: Mail sending is switched off (MAIL_FAIL_MODE=always)",
+        "created_at": "2026-12-14T10:00:00+06:00", "sent_at": None,
+    }]})
+
+    id: int
+    company_id: int
+    driver_id: int
+    template_id: int
+    rule_id: int
+    language: Literal["en", "bn"]
+    subject: str
+    body: str
+    to_email: str
+    status: LetterStatus
+    attempts: int
+    next_attempt_at: DhakaDateTime | None
+    last_error: str | None
+    created_at: DhakaDateTime
+    sent_at: DhakaDateTime | None
+
+
+class OutboxResult(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"examples": [
+        {"sent": 12, "retry_scheduled": 1, "failed": 0}]})
+
+    sent: int
+    retry_scheduled: int
+    failed: int

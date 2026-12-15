@@ -323,3 +323,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, Step 11 of 16
 
 ---
+
+## Code Generation - Step 12 Complete
+**Timestamp**: 2026-12-15T11:31:57Z
+**User Input**: "next"
+**AI Response**: "Checked the user's Step 11 commit d1f2e05 (11 files, clean tree). Step 12 done: app/hr/mail.py (MailSender port, EmlFileMailSender writing raw UTF-8 .eml files to MAIL_OUTPUT_DIR, failing every send when MAIL_FAIL_MODE=always; get_mail_sender dependency, replaced by the fake sender in tests), app/hr/letters_service.py (next_attempt_delay 1, 5, 15, 60 minutes then failed after attempt 5; process_outbox sends the caller's company's due pending letters and saves each result as it happens; list_letters; retry_letter), app/hr/repository.py (letter lookups, due letters, filtered list), app/hr/schemas.py (LetterOut, OutboxResult with OpenAPI examples), routes GET /api/v1/hr/letters, POST /api/v1/hr/letters/{id}/retry, POST /api/v1/hr/outbox/process. Choices: the outbox processes only the calling HR officer's company (D-09); retrying a letter that is not failed gives 422 VALIDATION_ERROR naming status, because the SRS error list has no code for it. Tests: tests/unit/test_outbox.py QA-89 and test_mail_fail_mode_always_makes_every_send_fail (SRS-OUT-05); tests/api/test_hr_letters.py QA-36 to QA-40, QA-62, QA-76 to QA-79 and test_retry_of_letter_that_has_not_failed_returns_422 (SRS-OUT-04). During the step the QA-36 test was corrected to expect CRLF line endings, which .eml files use. pytest: 97 passed, coverage 94%; ruff passes. Paused for the user's commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 12 of 16
+
+---
