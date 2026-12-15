@@ -251,3 +251,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, Step 2 of 16
 
 ---
+
+## Code Generation - Step 3 Complete
+**Timestamp**: 2026-12-15T10:05:09Z
+**User Input**: "next"
+**AI Response**: "Checked the user's Step 2 commit 531be20 (11 files, clean tree). Step 3 done: unit tests tests/unit/test_dates.py (QA-80 test_document_invalid_on_expiry_date, QA-81 test_dhaka_date_from_utc_around_midnight, QA-82 test_working_day_window_start_skips_friday_and_saturday, QA-83 test_cool_down_next_possible_date_in_working_days), test_security.py (QA-91 test_password_hash_verifies_and_is_salted), test_idempotency_hash.py (QA-90 test_request_hash_differs_for_different_path_or_body, with request_hash added in app/idempotency/service.py), test_i18n.py (test_every_error_code_has_english_and_bangla_message). pytest: 7 passed; coverage 34% so far (API tests come in later steps). ruff check passes. Paused for the user's commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 3 of 16
+
+---

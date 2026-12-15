@@ -56,7 +56,7 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] config.py, database.py, errors.py (AppError, handlers for 422 with details.fields and 500 without trace), i18n.py (en and bn message catalogue), clock.py, dates.py (Dhaka date, is_valid_on, working days, cool-down next date, Dhaka ISO), security.py (PBKDF2 hashing, JWT), pagination.py, logging.py (no personal data)
 
 ### Step 3 - Core unit tests (tests/unit)
-- [ ] QA-80 to QA-83, QA-90 and QA-91, plus a test that every error code has English and Bangla messages
+- [x] QA-80 to QA-83, QA-90 and QA-91, plus a test that every error code has English and Bangla messages
 
 ### Step 4 - Repository layer: models and migrations
 - [ ] SQLAlchemy models for the 10 tables in their feature folders, with app/models.py importing all of them
