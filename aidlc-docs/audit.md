@@ -291,3 +291,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, Step 7 of 16
 
 ---
+
+## Code Generation - Step 8 Complete
+**Timestamp**: 2026-12-15T11:05:27Z
+**User Input**: "next"
+**AI Response**: "Checked the user's Step 7 commit 682435c (11 files, clean tree). Step 8 done: app/core/schemas.py (DhakaDateTime: UTC times returned as ISO 8601 with +06:00); app/trips schemas (OpenAPI examples, TripFilters), repository (company_id on every function; filters by status, driver and planned date range; started-trip checks; record_blocked_start and count_blocked_starts), service (assign: 422 PLANNED_DATE_IN_PAST naming planned_date, 404 naming truck_id or driver_id, 422 TRIP_BLOCKED listing every failing document on the planned date; cancel only from assigned, else 409 TRIP_INVALID_STATE; start and complete for drivers, own trips only, start re-checks documents on today's Dhaka date and records a blocked-start event, 409 DRIVER_BUSY or TRUCK_BUSY; start and complete do not commit so the caller can save them with the idempotency record in Step 9), router for /api/v1/trips (list, assign, view, cancel; fleet manager only), included in app/main.py. Tests tests/api/test_trips.py: QA-06 to QA-10, QA-46 to QA-48. pytest: 34 passed, coverage 90%; ruff passes. Paused for the user's commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 8 of 16
+
+---

@@ -74,8 +74,8 @@ Versions are the latest releases without known high or critical vulnerabilities,
 - [x] API tests: QA-01 to QA-05, QA-23, QA-24, QA-25, QA-41 to QA-45, QA-57, QA-59, QA-61
 
 ### Step 8 - Trips (US-02)
-- [ ] app/trips: schemas, repository (including blocked-start events), service (assign, cancel, list, start, complete), router for /api/v1/trips
-- [ ] API tests: QA-06 to QA-10, QA-46 to QA-48
+- [x] app/trips: schemas, repository (including blocked-start events), service (assign, cancel, list, start, complete), router for /api/v1/trips
+- [x] API tests: QA-06 to QA-10, QA-46 to QA-48
 
 ### Step 9 - Idempotency and Mobile (US-03, US-04)
 - [ ] app/idempotency: model, repository, service (request_hash, run_idempotent in one transaction)
