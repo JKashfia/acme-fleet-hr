@@ -243,3 +243,11 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2, Step 1 of 16
 
 ---
+
+## Code Generation - Step 2 Complete
+**Timestamp**: 2026-12-15T09:26:06Z
+**User Input**: "I've added git add requirements.txt requirements-dev.txt pyproject.toml .env.example Makefile .gitignore app tests tools/md_to_xlsx.py aidlc-docs and commited"
+**AI Response**: "Step 2 (app/core) done: config.py (settings from .env), database.py (engine with SQLite foreign keys, session per request, UTCDateTime column type storing UTC and returning aware UTC), clock.py (SystemClock, FixedClock), dates.py (Dhaka date, D-01 validity, D-08 working days and window start, D-04 cool-down next date, Dhaka ISO text), i18n.py (English and Bangla text for all 16 error codes), errors.py (AppError and handlers: 422 with details.fields, 500 without trace, only the exception type logged), security.py (PBKDF2-SHA256 with random salt, HS256 JWT checked against the injected clock), pagination.py (page, page_size up to 100, allow-listed sort, 422 naming sort), logging.py (method, path template, status, duration, user id, company id only). Smoke checks: window from 2026-12-20 for 2 working days starts 2026-12-17; cool-down 30 working days from 2026-12-14 gives 2027-01-25. ruff check passes. Paused for the user's commit."
+**Context**: CONSTRUCTION - Code Generation Part 2, Step 2 of 16
+
+---
