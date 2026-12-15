@@ -371,3 +371,28 @@ Extra: I am on Windows PowerShell without make. In README.md give both the make 
 **Context**: CONSTRUCTION - Code Generation Part 2 complete; awaiting approval
 
 ---
+
+## Code Generation - Approval
+**Timestamp**: 2026-12-15T12:29:00Z
+**User Input**: "Continue to Build & Test"
+**AI Response**: "Code generation for unit acme-api approved (user's last commit 4e2dbee, clean tree). Marked Code Generation complete in aidlc-state.md and started Build and Test."
+**Context**: CONSTRUCTION - Code Generation approved; Build and Test started
+
+---
+
+## Build and Test Stage
+**Timestamp**: 2026-12-15T12:34:31Z
+**User Input**: "Continue to Build & Test"
+**Build Status**: Success. Fresh clone of commit 4e2dbee into an empty folder; Python 3.13.17 virtual environment; install of requirements-dev.txt exit 0 in 47 s.
+**Test Status**: Pass. 102 tests passed (15 unit, 87 API), 0 failed, coverage 94% of app/, about 22 s, no .env needed. ruff: all checks passed. pip-audit: no known vulnerabilities. Performance on a seeded database with a live server: medians 3.4 ms to 28.5 ms for typical requests and 65 ms for login, against the 300 ms target (NFR-08); the server log held no personal data. make is not installed on this Windows machine, so Makefile targets were checked through the equivalent commands.
+**Files Generated**:
+- aidlc-docs/construction/build-and-test/build-instructions.md
+- aidlc-docs/construction/build-and-test/unit-test-instructions.md
+- aidlc-docs/construction/build-and-test/integration-test-instructions.md
+- aidlc-docs/construction/build-and-test/performance-test-instructions.md
+- aidlc-docs/construction/build-and-test/security-test-instructions.md
+- aidlc-docs/construction/build-and-test/build-and-test-summary.md
+**AI Response**: "Wrote the six build and test files from the measured results only (timings not recorded are marked as such). Marked Build and Test complete in aidlc-state.md. Presented the Build and Test completion message; awaiting approval to proceed to Operations."
+**Context**: CONSTRUCTION - Build and Test complete; awaiting approval
+
+---

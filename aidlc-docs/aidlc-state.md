@@ -5,16 +5,16 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-11T10:11:40Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: CONSTRUCTION - Code Generation, Part 2 Generation complete (unit acme-api, 16 of 16 steps); awaiting the user's approval of the generated code
+- **Current Stage**: CONSTRUCTION - Build and Test complete; awaiting approval (next: Operations)
 - **Course instructions**: C:\Users\BS01449\Downloads\hr-module-common-instructions.md (applies to every HR project)
 - **Brief**: docs-input/hr-question-paper-project-3.md
 - **Time Budget**: 4 hours total (keep scope small)
 
 ## Workspace State
-- **Existing Code**: No
-- **Programming Languages**: None yet (target: Python 3.13)
-- **Build System**: None yet
-- **Project Structure**: Empty
+- **Existing Code**: Yes (generated in Code Generation)
+- **Programming Languages**: Python 3.13
+- **Build System**: pip with pinned requirements, Alembic, Makefile
+- **Project Structure**: FastAPI app in app/, tests in tests/, migrations in alembic/
 - **Reverse Engineering Needed**: No
 - **Workspace Root**: C:\Users\BS01449\Documents\acme-fleet-hr
 
@@ -71,8 +71,8 @@
 - [-] NFR Requirements - SKIP (stack fixed, NFRs written)
 - [-] NFR Design - SKIP (NFR Requirements skipped; patterns covered in Application Design)
 - [-] Infrastructure Design - SKIP (local SQLite, no Docker or cloud)
-- [ ] Code Generation - EXECUTE (IN PROGRESS - plan approved 2026-12-15T06:56:50Z; all 16 steps generated; awaiting code approval)
-- [ ] Build and Test - EXECUTE
+- [x] Code Generation - EXECUTE (COMPLETE - code approved 2026-12-15T12:29:00Z)
+- [x] Build and Test - EXECUTE (COMPLETE 2026-12-15T12:34:31Z; awaiting approval; instructions and results in construction/build-and-test/)
 
 ### OPERATIONS PHASE
 - [ ] Operations (placeholder)
