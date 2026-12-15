@@ -161,3 +161,68 @@ Constraints:
 **Context**: INCEPTION - User Stories complete; Workflow Planning approval gate
 
 ---
+
+## Workflow Planning - User Question
+**Timestamp**: 2026-12-14T14:02:46Z
+**User Input**: "Explain tools/md_to_xlsx.py in 5 short bullet points."
+**AI Response**: "Explained tools/md_to_xlsx.py in 5 bullet points (purpose, usage with --out-dir, Document sheet, one sheet per table, formatting and re-run rule). Workflow Planning approval still pending."
+**Context**: INCEPTION - Workflow Planning approval gate (no approval given)
+
+---
+
+## Workflow Planning - Approval
+**Timestamp**: 2026-12-15T05:32:28Z
+**AI Prompt**: "Ready to proceed with this plan? (Request Changes / Add Skipped Stages / Approve & Continue to Application Design)"
+**User Response**: "Approve plan and proceed to Application Design"
+**Status**: Approved
+**Context**: Workflow plan approved with 3 stages to execute (Application Design, Code Generation, Build and Test); Units Generation, Functional Design, NFR Requirements, NFR Design, Infrastructure Design skipped. Note: files flagged as changed on disk (personas, srs, brd, requirements, audit, state) were checked; timestamps match the AI's own edits of 2026-12-14, no outside changes found.
+
+---
+
+## Application Design - Plan and Questions Issued
+**Timestamp**: 2026-12-15T05:32:52Z
+**User Input**: "(none yet)"
+**AI Response**: "Loaded inception/application-design.md. Created aidlc-docs/inception/plans/application-design-plan.md with a 9-step checklist (mandatory artifacts components.md, component-methods.md, services.md, component-dependency.md, application-design.md; Mermaid architecture diagram and Mermaid ERD with validation and text alternatives) and 5 questions: code organisation, company filtering mechanism, sync vs async database access, location of error messages, idempotency wiring. Waiting for answers."
+**Context**: INCEPTION - Application Design, Steps 2-6 (awaiting answers)
+
+---
+
+## Application Design - User Question
+**Timestamp**: 2026-12-15T05:36:24Z
+**User Input**: "What things we'll do today to complete the task?"
+**AI Response**: "Listed the remaining work in order: Application Design (answer 5 questions, then design docs with Mermaid architecture diagram and ERD, approval), Code Generation (plan approval, then app, migrations, seed, OpenAPI file, config, README, Makefile, SUBMISSION.md, tests), Build and Test (make test with coverage, ruff, instructions, approval), and the user's own steps (review, commits, push to a public repo, fill name/repo in SUBMISSION.md). Application Design answers still pending."
+**Context**: INCEPTION - Application Design (awaiting answers)
+
+---
+
+## Application Design - Answers Received
+**Timestamp**: 2026-12-15T06:35:01Z
+**User Input**: "I've answered the 5 questions from application-design-plan.md file"
+**AI Response**: "Read answers: Q1 A (feature modules with app/core), Q2 A (explicit company_id in every repository function, from one token dependency), Q3 A (synchronous SQLAlchemy 2.0), Q4 A (error message catalogue in code, en and bn), Q5 A (explicit idempotency service in start/complete handlers, same transaction). Answer analysis: no vague, contradictory or combined answers; no follow-up needed. Generating application design artifacts."
+**Context**: INCEPTION - Application Design, Steps 7-10
+
+---
+
+## Application Design - Artifacts Generated, Approval Prompt
+**Timestamp**: 2026-12-15T06:37:56Z
+**User Input**: "(none - awaiting approval)"
+**AI Response**: "Executed all 9 steps of application-design-plan.md (ticked). Created aidlc-docs/inception/application-design/: components.md (C-01 to C-11), component-methods.md (signatures per component, company_id explicit in repositories), services.md (service catalogue, flows F-01 to F-07, cross-cutting concerns), component-dependency.md (dependency matrix without cycles, communication patterns, Mermaid sequence diagram of trip start and Mermaid flow of rule run to delivery), application-design.md (decisions Q1-Q5, Mermaid architecture diagram, Mermaid ERD of 10 tables, component summary, code layout, completeness check). Validated all Mermaid blocks with the official mermaid@11 parser under jsdom (installed in the session scratchpad, not the project): 5 of 5 parse (flowchart, er, sequence, flowchart, plus execution-plan flowchart). Text alternatives included. Presented Application Design completion message; next stage Code Generation (Units Generation skipped)."
+**Context**: INCEPTION - Application Design, Steps 11-12 approval gate
+
+---
+
+## Application Design - Approval
+**Timestamp**: 2026-12-15T06:42:19Z
+**User Input**: "Approve & Continue"
+**AI Response**: "Application design approved. Marked Application Design complete in aidlc-state.md. Proceeding to CONSTRUCTION - Code Generation for unit acme-api (Part 1 - Planning); loaded construction/code-generation.md."
+**Context**: INCEPTION complete; CONSTRUCTION started
+
+---
+
+## Code Generation - Plan Created, Approval Prompt
+**Timestamp**: 2026-12-15T06:43:16Z
+**User Input**: "(none - awaiting answers and approval)"
+**AI Response**: "Created aidlc-docs/construction/plans/acme-api-code-generation-plan.md: unit context, pinned libraries, story checklist US-01 to US-08, 16 numbered steps (project setup, core logic and unit tests, models and Alembic migration, fixtures, Auth, Fleet, Trips, Idempotency and Mobile, HR templates, HR rules, HR letters and outbox, API wiring and OpenAPI export, seed, README and SUBMISSION, code summary) each mapped to QA checkpoints, and 3 questions: seed password handling (course rule forbids committing passwords), SUBMISSION.md name and repo, test scope. Code location app/ per approved application design. Waiting for answers and plan approval."
+**Context**: CONSTRUCTION - Code Generation Part 1, Steps 5-7 (approval gate)
+
+---

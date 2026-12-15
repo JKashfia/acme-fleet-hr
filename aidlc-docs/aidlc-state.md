@@ -4,8 +4,8 @@
 - **Project Name**: Acme Logistics - Fleet and HR letters (project-3)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-11T10:11:40Z
-- **Current Phase**: INCEPTION
-- **Current Stage**: INCEPTION - Workflow Planning (execution plan created; awaiting approval)
+- **Current Phase**: CONSTRUCTION
+- **Current Stage**: CONSTRUCTION - Code Generation, Part 1 Planning (unit acme-api)
 - **Course instructions**: C:\Users\BS01449\Downloads\hr-module-common-instructions.md (applies to every HR project)
 - **Brief**: docs-input/hr-question-paper-project-3.md
 - **Time Budget**: 4 hours total (keep scope small)
@@ -52,7 +52,7 @@
 | User stories (Given/When/Then) | Bob (Scrum Master) | inception/user-stories/stories.md | stories.xlsx |
 | QA checkpoints | Quinn (QA Engineer) | inception/user-stories/qa-checkpoints.md | qa-checkpoints.xlsx |
 
-## Execution Plan Summary (proposed, awaiting approval)
+## Execution Plan Summary (approved 2026-12-15T05:32:28Z)
 - **Stages to Execute**: Application Design, Code Generation, Build and Test
 - **Stages to Skip**: Reverse Engineering (greenfield), Units Generation (single unit), Functional Design, NFR Requirements, NFR Design, Infrastructure Design (reasons in inception/plans/execution-plan.md)
 
@@ -62,16 +62,16 @@
 - [-] Reverse Engineering (SKIPPED - greenfield)
 - [x] Requirements Analysis (approved 2026-12-11T13:52:21Z; amended for HR module instructions and re-approved 2026-12-14T13:45:19Z)
 - [x] User Stories (approved with edits 2026-12-14T13:58:29Z)
-- [ ] Workflow Planning (IN PROGRESS - execution-plan.md awaiting approval)
-- [ ] Application Design - EXECUTE (required: Mermaid architecture diagram and ERD)
-- [ ] Units Generation - SKIP (proposed: single unit acme-api)
+- [x] Workflow Planning (approved 2026-12-15T05:32:28Z)
+- [x] Application Design (approved 2026-12-15T06:42:19Z)
+- [-] Units Generation - SKIP (single unit acme-api)
 
 ### CONSTRUCTION PHASE (one unit: acme-api)
-- [ ] Functional Design - SKIP (proposed: rules specified in SRS D-01 to D-09 and QA-80 to QA-91)
-- [ ] NFR Requirements - SKIP (proposed: stack fixed, NFRs written)
-- [ ] NFR Design - SKIP (proposed)
-- [ ] Infrastructure Design - SKIP (proposed: local SQLite, no Docker or cloud)
-- [ ] Code Generation - EXECUTE
+- [-] Functional Design - SKIP (rules specified in SRS D-01 to D-09 and QA-80 to QA-91)
+- [-] NFR Requirements - SKIP (stack fixed, NFRs written)
+- [-] NFR Design - SKIP (NFR Requirements skipped; patterns covered in Application Design)
+- [-] Infrastructure Design - SKIP (local SQLite, no Docker or cloud)
+- [ ] Code Generation - EXECUTE (IN PROGRESS - Part 1 Planning)
 - [ ] Build and Test - EXECUTE
 
 ### OPERATIONS PHASE
