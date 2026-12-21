@@ -1,9 +1,0 @@
-# Runtime dependencies (pinned; this file is the lock file for the app)
-fastapi==0.168.1
-uvicorn==0.57.0
-SQLAlchemy==2.1.10
-alembic==1.20.1
-pydantic==2.14.4
-pydantic-settings==2.16.4
-PyJWT==2.15.1
-tzdata==2026.6
